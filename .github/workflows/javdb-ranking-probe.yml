@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -24,7 +24,7 @@ jobs:
       # 无法用 go install github.com/Zoroaaa/javdb-cli/... 直接安装。
       # ref 钉死 commit SHA（v0.8.2，与原先 @latest 解析到的版本一致），不可被上游改动影响。
       - name: Checkout javdb-cli fork (pinned)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: Zoroaaa/javdb-cli
           ref: 3861e65aa7959ae826dca8071c398cec2d2f17f9
@@ -135,7 +135,7 @@ jobs:
 
       - name: Upload probe artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: javdb-ranking-probe
           path: |
